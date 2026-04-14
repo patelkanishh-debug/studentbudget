@@ -1,0 +1,53 @@
+// Version: 1.0.0
+type Category__631548020 =
+  {
+    #Education;
+    #Entertainment;
+    #Food;
+    #Healthcare;
+    #Other;
+    #Shopping;
+    #Transport;
+    #Utilities
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type SavingsProfile__702398400 = {income : Float; userId : UserId__158757552};
+type Timestamp__301639476 = Int;
+type TransactionId__138870153 = Nat;
+type Transaction__822992244 =
+  {
+    amount : Float;
+    category : Category__631548020;
+    date : Timestamp__301639476;
+    description : ?Text;
+    id : TransactionId__138870153;
+    userId : UserId__158757552
+  };
+type UserId__158757552 = Principal;
+actor {
+  stable nextIdBox :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable savingsProfiles :
+    {
+      var root : Node__46230540<UserId__158757552, SavingsProfile__702398400>;
+      var size : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__822992244]];
+      var elementIndex : Nat__490723111
+    }
+};

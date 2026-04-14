@@ -1,0 +1,22 @@
+{
+  "overview": "A student-focused budget tracking app to monitor monthly spending, visualize where money goes by category, and track savings balance — all in a clean, mobile-friendly interface.",
+  "features": [
+    "Add spending transactions with category, amount, date, and description",
+    "Monthly dashboard with spending breakdown chart by category",
+    "Month/year navigation to review historical spending",
+    "Savings tracker showing income vs. spending balance",
+    "Pre-defined student categories: Food, Transport, Entertainment, Education, and more",
+    "Quick-add button to log expenses from the dashboard",
+    "Responsive design for mobile-first student use"
+  ],
+  "category": "productivity",
+  "tags": [
+    "budget",
+    "finance",
+    "student",
+    "spending-tracker",
+    "savings",
+    "money-management"
+  ],
+  "last_updated": "2026-04-14T14:24:03.519Z"
+}

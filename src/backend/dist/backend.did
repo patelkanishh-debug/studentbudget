@@ -1,0 +1,49 @@
+type UserId = principal;
+type TransactionInput = 
+ record {
+   amount: float64;
+   category: Category;
+   date: Timestamp;
+   description: opt text;
+ };
+type TransactionId = nat;
+type Transaction = 
+ record {
+   amount: float64;
+   category: Category;
+   date: Timestamp;
+   description: opt text;
+   id: TransactionId;
+   userId: UserId;
+ };
+type Timestamp = int;
+type MonthlySummary = 
+ record {
+   byCategory: vec CategorySummary;
+   totalSpending: float64;
+ };
+type CategorySummary = 
+ record {
+   category: Category;
+   total: float64;
+ };
+type Category = 
+ variant {
+   Education;
+   Entertainment;
+   Food;
+   Healthcare;
+   Other;
+   Shopping;
+   Transport;
+   Utilities;
+ };
+service : {
+  addTransaction: (input: TransactionInput) -> (Transaction);
+  deleteTransaction: (id: TransactionId) -> (bool);
+  getCurrentBalance: () -> (float64) query;
+  getIncome: () -> (float64) query;
+  getMonthlySummary: (month: nat, year: nat) -> (MonthlySummary) query;
+  getTransactionsByMonth: (month: nat, year: nat) -> (vec Transaction) query;
+  updateIncome: (income: float64) -> ();
+}
